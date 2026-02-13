@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Compteur Victoires & Gardiens</title>
+  <style>
+    :root { --border:#e6e6e6; --btn:#ffffff; --text:#111; --muted:#666; }
+    body { font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial; margin: 16px; color: var(--text); }
+    h1 { font-size: 20px; margin: 0 0 12px; }
+    .grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
+    @media (min-width: 860px) { .grid { grid-template-columns: 1fr 1fr; } }
+    .card { border: 1px solid var(--border); border-radius: 16px; padding: 14px; }
+    .header { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+    .title { font-weight: 800; }
+    .subtitle { font-size: 12px; color: var(--muted); }
+    .value { font-size: 54px; font-weight: 900; line-height: 1; margin: 10px 0 12px; }
+    .btnrow { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    button {
+      font-size: 22px; padding: 14px 12px;
+      border-radius: 14px; border: 1px solid var(--border);
+      background: var(--btn); cursor: pointer;
+      user-select: none; -webkit-tap-highlight-color: transparent;
+    }
+    button:active { transform: scale(0.99); }
+    .pill { display:inline-block; font-size: 12px; padding: 4px 8px; border-radius: 999px; border:1px solid var(--border); color: var(--muted); }
+    .footer { margin-top: 12px; display: grid; grid-template-columns: 1fr; gap: 10px; }
+    .danger { background: #fff1f1; }
+    .small { font-size: 14px; color: var(--muted); }
+  </style>
+</head>
+
+<body>
+  <h1>Compteur — Victoires & Buts encaissés</h1>
+
+  <div class="grid">
+    <!-- ÉQUIPES -->
+    <div class="card" id="card-oranges">
+      <div class="header">
+        <div>
+          <div class="title">Oranges</div>
+          <div class="subtitle">Victoires (1 victoire = 1 point)</div>
+        </div>
+        <span class="pill">Équipe</span>
+      </div>
+      <div class="value" id="orangesScore">0</div>
+      <div class="btnrow">
+        <button onclick="change('oranges', +1)">+1</button>
+        <button onclick="change('oranges', -1)">-1</button>
+      </div>
+    </div>
+
+    <div class="card" id="card-bleus">
+      <div class="header">
+        <div>
+          <div class="title">Bleus</div>
+          <div class="subtitle">Victoires (1 victoire = 1 point)</div>
+        </div>
+        <span class="pill">Équipe</span>
+      </div>
+      <div class="value" id="bleusScore">0</div>
+      <div class="btnrow">
+        <button onclick="change('bleus', +1)">+1</button>
+        <button onclick="change('bleus', -1)">-1</button>
+      </div>
+    </div>
+
+    <div class="card" id="card-blancs">
+      <div class="header">
+        <div>
+          <div class="title">Blancs</div>
+          <div class="subtitle">Victoires (1 victoire = 1 point)</div>
+        </div>
+        <span class="pill">Équipe</span>
+      </div>
+      <div class="value" id="blancsScore">0</div>
+      <div class="btnrow">
+        <button onclick="change('blancs', +1)">+1</button>
+        <button onclick="change('blancs', -1)">-1</button>
+      </div>
+    </div>
+
+    <!-- GARDIENS -->
+    <div class="card" id="card-lucas">
+      <div class="header">
+        <div>
+          <div class="title">Lucas</div>
+          <div class="subtitle">Buts encaissés</div>
+        </div>
+        <span class="pill">Gardien</span>
+      </div>
+      <div class="value" id="lucasScore">0</div>
+      <div class="btnrow">
+        <button onclick="change('lucas', +1)">+1</button>
+        <button onclick="change('lucas', -1)">-1</button>
+      </div>
+    </div>
+
+    <div class="card" id="card-marc">
+      <div class="header">
+        <div>
+          <div class="title">Marc</div>
+          <div class="subtitle">Buts encaissés</div>
+        </div>
+        <span class="pill">Gardien</span>
+      </div>
+      <div class="value" id="marcScore">0</div>
+      <div class="btnrow">
+        <button onclick="change('marc', +1)">+1</button>
+        <button onclick="change('marc', -1)">-1</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <button class="danger" onclick="resetAll()">Reset total</button>
+    <div class="small">Note : les scores ne descendent jamais en dessous de 0.</div>
+  </div>
+
+  <script>
+    const scores = {
+      oranges: 0,
+      bleus: 0,
+      blancs: 0,
+      lucas: 0,
+      marc: 0
+    };
+
+    function render(key) {
+      document.getElementById(key + "Score").textContent = scores[key];
+    }
+
+    function change(key, delta) {
+      scores[key] += delta;
+      if (scores[key] < 0) scores[key] = 0; // sécurité
+      render(key);
+    }
+
+    function resetAll() {
+      for (const k of Object.keys(scores)) {
+        scores[k] = 0;
+        render(k);
+      }
+    }
+  </script>
+</body>
+</html>
